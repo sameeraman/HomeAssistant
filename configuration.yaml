@@ -448,7 +448,7 @@ lovelace_gen:
 
 # Lovelace
 lovelace:
-  mode: yaml
+  resource_mode: yaml  
   resources:
     # - url: /local/mini-media-player-bundle.js?v=1.9.1
     #   type: module
@@ -496,6 +496,14 @@ lovelace:
       mode: yaml
       filename: lovelace-living-dashboard.yaml
       title: Living
+      icon: mdi:sofa
+      show_in_sidebar: true
+      require_admin: false
+
+    lovelace:
+      title: Tab-view                # keeps ui-lovelace.yaml as the default dashboard
+      mode: yaml
+      filename: ui-lovelace.yaml
       icon: mdi:sofa
       show_in_sidebar: true
       require_admin: false
