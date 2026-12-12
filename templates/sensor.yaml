@@ -1,0 +1,628 @@
+# Migrated from legacy `platform: template` (sensor.yaml), removed in HA 2026.6.
+# default_entity_id keeps the original entity IDs.
+- sensor:
+    # MyAir Sensors (Air Conditioner)
+    - default_entity_id: sensor.myair_state
+      unique_id: myair_state
+      name: AC State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["state"] }}'
+    - default_entity_id: sensor.myair_fanspeed
+      unique_id: myair_fanspeed
+      name: AC Fan Speed
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["fan"] }}'
+    - default_entity_id: sensor.myair_mode
+      unique_id: myair_mode
+      name: AC Mode
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["mode"] }}'
+    - default_entity_id: sensor.myair_settemp
+      unique_id: myair_settemp
+      name: AC Set Temperature
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["setTemp"] }}'
+    - default_entity_id: sensor.myair_zone1_state
+      unique_id: myair_zone1_state
+      name: Zone 1 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z01["state"] }}'
+    - default_entity_id: sensor.myair_zone1_cover
+      unique_id: myair_zone1_cover
+      name: Zone 1 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z01["value"] }}'
+    - default_entity_id: sensor.myair_zone2_state
+      unique_id: myair_zone2_state
+      name: Zone 2 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z02["state"] }}'
+    - default_entity_id: sensor.myair_zone2_cover
+      unique_id: myair_zone2_cover
+      name: Zone 2 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z02["value"] }}'
+    - default_entity_id: sensor.myair_zone3_state
+      unique_id: myair_zone3_state
+      name: Zone 3 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z03["state"] }}'
+    - default_entity_id: sensor.myair_zone3_cover
+      unique_id: myair_zone3_cover
+      name: Zone 3 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z03["value"] }}'
+    - default_entity_id: sensor.myair_zone4_state
+      unique_id: myair_zone4_state
+      name: Zone 4 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z04["state"] }}'
+    - default_entity_id: sensor.myair_zone4_cover
+      unique_id: myair_zone4_cover
+      name: Zone 4 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z04["value"] }}'
+    - default_entity_id: sensor.myair_zone5_state
+      unique_id: myair_zone5_state
+      name: Zone 5 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z05["state"] }}'
+    - default_entity_id: sensor.myair_zone5_cover
+      unique_id: myair_zone5_cover
+      name: Zone 5 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z05["value"] }}'
+    - default_entity_id: sensor.myair_zone6_state
+      unique_id: myair_zone6_state
+      name: Zone 6 A/C Zone State
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z06["state"] }}'
+    - default_entity_id: sensor.myair_zone6_cover
+      unique_id: myair_zone6_cover
+      name: Zone 6 A/C Zone Airflow
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.zones.z06["value"] }}'
+    - default_entity_id: sensor.myair_start_timer
+      unique_id: myair_start_timer
+      name: My Air Start Timer
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["countDownToOn"] }}'
+    - default_entity_id: sensor.myair_stop_timer
+      unique_id: myair_stop_timer
+      name: My Air Stop Timer
+      state: '{{ states.sensor.myair.attributes.aircons.ac1.info["countDownToOff"] }}'
+
+    - default_entity_id: sensor.washer_door_lock
+      unique_id: washer_door_lock
+      name: Washer Door Lock
+      state: >
+        {% if states('sensor.fisher_paykel_washer_fcb97e3fb7af_laundry_machine_state') not in ['Standby'] %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+    - default_entity_id: sensor.washer
+      unique_id: washer
+      name: Washer
+      state: >
+        {% if states('sensor.fisher_paykel_washer_fcb97e3fb7af_laundry_machine_state') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none']  %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+    - default_entity_id: sensor.dryer
+      unique_id: dryer
+      name: Dryer
+      state: >
+        {% if states('sensor.fisher_paykel_dryer_d828c9f3fc0c_laundry_machine_state') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none']  %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+
+    # Time sensors
+    - default_entity_id: sensor.part_of_day
+      unique_id: part_of_day
+      name: 'Part of Day'
+      state: >
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 7 <= hour < 12 %}    Morning
+        {% elif 12 <= hour < 18 %} Afternoon
+        {% elif 18 <= hour < 22 %} Evening
+        {% else %}                 Midnight
+        {% endif %}
+      icon: >
+        {% if is_state('sensor.part_of_day', 'Morning') %}     mdi:weather-sunset-up
+        {% elif is_state('sensor.part_of_day', 'Afternoon') %} mdi:weather-sunny
+        {% elif is_state('sensor.part_of_day', 'Evening') %}   mdi:weather-sunset-down
+        {% else %}                                             mdi:weather-night
+        {% endif %}
+
+
+    # Battery Sensors
+    - default_entity_id: sensor.alfresco_motion_battery
+      unique_id: alfresco_motion_battery
+      name: Alfresco Motion Sensor Battery
+      state: >
+        {% if is_state('binary_sensor.motion_sensor_158d0002b5eecd', 'unknown') %}
+          110
+        {% else %}
+          {{ states.binary_sensor.motion_sensor_158d0002b5eecd.attributes["battery_level"] | float}}
+        {% endif %}
+      icon: >
+        {% set battery_level_xod1 = states.binary_sensor.motion_sensor_158d0002b5eecd.attributes.battery_level|default(0)|int %}
+        {% set battery_round_xod1 = (battery_level_xod1 / 10) |int * 10 %}
+        {% if battery_round_xod1 >= 100 or is_state('binary_sensor.motion_sensor_158d0002b5eecd', 'unknown') %}
+          mdi:battery
+        {% elif battery_round_xod1 > 0 %}
+          mdi:battery-{{ battery_round_xod1 }}
+        {% else %}
+          mdi:battery-charging-wireless-outline
+        {% endif %}
+      unit_of_measurement: '%'
+    - default_entity_id: sensor.office_motion_2_battery
+      unique_id: office_motion_2_battery
+      name: Office Motion Sensor 2 Battery
+      state: >
+        {% if is_state('binary_sensor.office_motion_zb_1', 'unknown') %}
+          110
+        {% else %}
+          {{ states.binary_sensor.office_motion_zb_1.attributes["battery_level"] | float}}
+        {% endif %}
+      icon: >
+        {% set battery_level_xod1 = states.binary_sensor.office_motion_zb_1.attributes.battery_level|default(0)|int %}
+        {% set battery_round_xod1 = (battery_level_xod1 / 10) |int * 10 %}
+        {% if battery_round_xod1 >= 100 or is_state('binary_sensor.office_motion_zb_1', 'unknown') %}
+          mdi:battery
+        {% elif battery_round_xod1 > 0 %}
+          mdi:battery-{{ battery_round_xod1 }}
+        {% else %}
+          mdi:battery-charging-wireless-outline
+        {% endif %}
+      unit_of_measurement: '%'
+    - default_entity_id: sensor.smoke_sensor_battery
+      unique_id: smoke_sensor_battery
+      name: Smoke Sensor Battery
+      state: >
+        {% if is_state('binary_sensor.smoke_sensor_158d00028ee45d', 'unknown') %}
+          110
+        {% else %}
+          {{ states.binary_sensor.smoke_sensor_158d00028ee45d.attributes["battery_level"] | float}}
+        {% endif %}
+      icon: >
+        {% set battery_level_xod1 = states.binary_sensor.smoke_sensor_158d00028ee45d.attributes.battery_level|default(0)|int %}
+        {% set battery_round_xod1 = (battery_level_xod1 / 10) |int * 10 %}
+        {% if battery_round_xod1 >= 100 or is_state('binary_sensor.smoke_sensor_158d00028ee45d', 'unknown') %}
+          mdi:battery
+        {% elif battery_round_xod1 > 0 %}
+          mdi:battery-{{ battery_round_xod1 }}
+        {% else %}
+          mdi:battery-charging-wireless-outline
+        {% endif %}
+      unit_of_measurement: '%'
+    - default_entity_id: sensor.temperature_sensor_1_battery
+      unique_id: temperature_sensor_1_battery
+      name: Switch Box Temperature Sensor Battery
+      state: >
+        {% if is_state('sensor.temperature_158d0002731398', 'unknown') %}
+          110
+        {% else %}
+          {{ states.sensor.temperature_158d0002731398.attributes["battery_level"] | float}}
+        {% endif %}
+      icon: >
+        {% set battery_level_xod1 = states.sensor.temperature_158d0002731398.attributes.battery_level|default(0)|int %}
+        {% set battery_round_xod1 = (battery_level_xod1 / 10) |int * 10 %}
+        {% if battery_round_xod1 >= 100 or is_state('sensor.temperature_158d0002731398', 'unknown') %}
+          mdi:battery
+        {% elif battery_round_xod1 > 0 %}
+          mdi:battery-{{ battery_round_xod1 }}
+        {% else %}
+          mdi:battery-charging-wireless-outline
+        {% endif %}
+      unit_of_measurement: '%'
+
+    # Sprinkler Minute Template Sensors
+    - default_entity_id: sensor.front_lawn_daily_stats_mins
+      unique_id: front_lawn_daily_stats_mins
+      name: Front lawn Daily Stats
+      state: "{% set hours = states('sensor.front_lawn_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.front_side_lawn_daily_stats_mins
+      unique_id: front_side_lawn_daily_stats_mins
+      name: Front Side lawn Daily Stats
+      state: "{% set hours = states('sensor.front_side_lawn_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.front_plants_daily_stats_mins
+      unique_id: front_plants_daily_stats_mins
+      name: Front Plants Daily Stats
+      state: "{% set hours = states('sensor.front_plants_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.side_trees_daily_stats_mins
+      unique_id: side_trees_daily_stats_mins
+      name: Side Trees Daily Stats
+      state: "{% set hours = states('sensor.side_trees_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.back_planter_boxes_daily_stats_mins
+      unique_id: back_planter_boxes_daily_stats_mins
+      name: Back Planter Boxes Daily Stats
+      state: "{% set hours = states('sensor.back_planter_boxes_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.back_lawn_daily_stats_mins
+      unique_id: back_lawn_daily_stats_mins
+      name: Back Lawn Daily Stats
+      state: "{% set hours = states('sensor.back_lawn_daily_stats') | float %} 
+        {% set minutes = ((hours % 1) * 60) | round | int %}  
+        {{ minutes }}"
+      unit_of_measurement: 'minutes'
+
+    - default_entity_id: sensor.sprinkler_runtime_seconds
+      unique_id: sprinkler_runtime_seconds
+      name: Sprinkler Runtime in seconds
+      state: >
+        {% if is_state('input_select.sprinkler_runtime', '1 min') %}
+          60
+        {% elif is_state('input_select.sprinkler_runtime', '2 mins') %}
+          120
+        {% elif is_state('input_select.sprinkler_runtime', '5 mins') %}
+          300
+        {% elif is_state('input_select.sprinkler_runtime', '10 mins') %}
+          600
+        {% else %}
+          60
+        {% endif %}
+      unit_of_measurement: 'seconds'
+
+    # Unify Gateway sensors
+    - default_entity_id: sensor.unifi_gateway_www_speed_down
+      unique_id: unifi_gateway_www_speed_down
+      name: 'USG Download Speed'
+      unit_of_measurement: KBps
+      state: "{{ (states.sensor.unifi_gateway_www.attributes['rx_bytes-r'] | int / 1024) | round(1) }}"
+    - default_entity_id: sensor.unifi_gateway_www_speed_up
+      unique_id: unifi_gateway_www_speed_up
+      name: 'USG Upload Speed'
+      unit_of_measurement: KBps
+      state: "{{ (states.sensor.unifi_gateway_www.attributes['tx_bytes-r'] | int / 1024) | round(1) }}"
+
+    # water meter
+    - default_entity_id: sensor.water_usage_liters
+      unique_id: water_usage_liters
+      unit_of_measurement: 'l'
+      name: 'Water Usage Liters'
+      state: "{{ states('counter.water_meter_count') | int }}"
+
+    - default_entity_id: sensor.uptime_minutes
+      unique_id: uptime_minutes
+      name: UpTime Minutes
+      state: >
+        {{ (as_timestamp(now()) - as_timestamp(states('sensor.uptime'))) // 60| round (0)  }}
+
+
+    # Power Meter Sensors
+
+    # Solar Generation
+    - default_entity_id: sensor.solar_generation
+      unique_id: solar_generation
+      name: "Solar Generation"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >-
+          {% set solar_generation = states('sensor.sigen_plant_pv_power') | float * 1000 %}
+          {{ solar_generation }}
+      availability: "{{ states('sensor.sigen_plant_pv_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Power Consumption
+    - default_entity_id: sensor.power_consumption
+      unique_id: power_consumption
+      name: "Power Consumption"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >-
+        {% set electricity_usage = states('sensor.sigen_plant_consumed_power') | float * 1000 %}
+        {{ electricity_usage }}
+      availability: "{{ states('sensor.sigen_plant_consumed_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Solar Feed
+    - default_entity_id: sensor.solar_feed
+      unique_id: solar_feed
+      name: "Solar Feed (Excess Power)"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set solar_feed = states('sensor.sigen_plant_grid_export_power') | float * 1000 %}
+        {% if solar_feed > 25 %}
+          {{ solar_feed }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.sigen_plant_grid_export_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Battery Power
+    - default_entity_id: sensor.battery_power
+      unique_id: battery_power
+      name: "Battery Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set battery_power = states('sensor.sigen_plant_battery_power') | float * 1000 %}
+        {{ battery_power }}
+      availability: "{{ states('sensor.sigen_plant_battery_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+
+
+    # Energy going into the battery
+    - default_entity_id: sensor.battery_charging_power
+      unique_id: battery_charging_power
+      name: "Battery Charging Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set battery_charging = (states('sensor.sigen_plant_battery_power') | float * 1000) %}
+        {% if battery_charging > 0 %}
+          {{ battery_charging | abs }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.sigen_plant_battery_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Energy Going out of the battery
+    - default_entity_id: sensor.battery_discharging_power
+      unique_id: battery_discharging_power
+      name: "Battery Discharging Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set battery_discharging = (states('sensor.sigen_plant_battery_power') | float * 1000) %}
+        {% if battery_discharging < 0 %}
+          {{ battery_discharging | abs }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.sigen_plant_battery_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Grid Consumption
+    - default_entity_id: sensor.grid_consumption
+      unique_id: grid_consumption
+      name: "Grid Consumption"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_consumption = states('sensor.sigen_plant_grid_import_power') | float * 1000 %}
+        {% if grid_consumption > 25 %}
+          {{ grid_consumption }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.sigen_plant_grid_import_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Energy Grid Power Value
+    - default_entity_id: sensor.grid_power
+      unique_id: grid_power
+      name: "Grid Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_power = states('sensor.sigen_plant_grid_active_power') | float * 1000  %}
+        {% if (grid_power | abs) > 25 %}
+          {{ grid_power }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.solar_generation') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Zappi Car Charger Power Value
+    - default_entity_id: sensor.car_charger_power
+      unique_id: car_charger_power
+      name: "Car Charger Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set car_charger_power = states('sensor.myenergi_zappi_16352175_internal_load_ct1') | float  %}
+        {% if (car_charger_power | abs) > 0 %}
+          {{ car_charger_power }}
+        {% else %}
+          0
+        {% endif %}
+      availability: "{{ states('sensor.solar_generation') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+
+    # Synergy Electricity Rates - EV Plan
+    - default_entity_id: sensor.synergy_electrity_rate
+      unique_id: synergy_electrity_rate
+      name: 'Synergy Electricity Rate'
+      unit_of_measurement: "AUD/kWh"
+      state: >
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 0 <= hour < 6 %} 0.1845
+        {% elif 6 <= hour < 9 %} 0.2255
+        {% elif 9 <= hour < 15 %} 0.0820
+        {% elif 15 <= hour < 21 %} 0.5125
+        {% elif 21 <= hour < 23 %} 0.2255
+        {% elif 23 <= hour < 24 %} 0.1845
+        {% else %} Unknown
+        {% endif %}
+      availability: "{{ states('sensor.time') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Grid Consumption - Peak
+    - default_entity_id: sensor.grid_consumption_peak
+      unique_id: grid_consumption_peak
+      name: "Grid Consumption - Peak"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_consumption = states('sensor.grid_consumption')  %}
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 15 <= hour < 21 %} {{ grid_consumption }}
+        {% else %} 0
+        {% endif %}
+      availability: "{{ states('sensor.grid_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Grid Consumption - Overnight
+    - default_entity_id: sensor.grid_consumption_overnight
+      unique_id: grid_consumption_overnight
+      name: "Grid Consumption - Overnight"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_consumption = states('sensor.grid_consumption')  %}
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 0 <= hour < 6 %}  {{ grid_consumption }}
+        {% elif 23 <= hour < 24 %}  {{ grid_consumption }}
+        {% else %} 0
+        {% endif %}
+      availability: "{{ states('sensor.grid_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Grid Consumption - Offpeak
+    - default_entity_id: sensor.grid_consumption_offpeak
+      unique_id: grid_consumption_offpeak
+      name: "Grid Consumption - Offpeak"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_consumption = states('sensor.grid_consumption')  %}
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 6 <= hour < 9 %}  {{ grid_consumption }}
+        {% elif 21 <= hour < 23 %}  {{ grid_consumption }}
+        {% else %} 0
+        {% endif %}
+      availability: "{{ states('sensor.grid_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Grid Consumption Super OffPeak
+    - default_entity_id: sensor.grid_consumption_superoffpeak
+      unique_id: grid_consumption_superoffpeak
+      name: "Grid Consumption - Super Offpeak"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set grid_consumption = states('sensor.grid_consumption') %}
+        {% set hour = strptime(states('sensor.time'), "%H:%M").hour %}
+        {% if 9 <= hour < 15 %} {{ grid_consumption }}
+        {% else %} 0
+        {% endif %}
+      availability: "{{ states('sensor.grid_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Solar usage
+    - default_entity_id: sensor.solar_own_usage_power
+      unique_id: solar_own_usage_power
+      name: "Solar Usage Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set solar_gen = states('sensor.solar_generation') | float(0) %}
+        {% set electricity_usage = states('sensor.power_consumption') | float(0) %}
+        {% set solar_usage = (electricity_usage - solar_gen) | round(2) %}
+        {% if solar_gen <= electricity_usage %}  {{ solar_gen }}
+        {% else %} {{ electricity_usage }}
+        {% endif %}
+      availability: "{{ states('sensor.solar_generation') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.power_consumption') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Solar &  Battery usage
+    - default_entity_id: sensor.solar_battery_own_usage_power
+      unique_id: solar_battery_own_usage_power
+      name: "Solar & Battery Usage Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set battery_usage = states('sensor.battery_power') | float %}
+        {% if (battery_usage < 0) %}  
+          {{ battery_usage | abs }}
+        {% else %} 
+          {{ 0 }}
+        {% endif %}
+      availability: "{{ states('sensor.battery_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Cost of Battery charging from grid.
+    - default_entity_id: sensor.battery_charging_cost_now
+      unique_id: battery_charging_cost_now
+      name: 'Battery Charging Cost Now'
+      unit_of_measurement: "AUD"
+      state: "{{ states('sensor.synergy_electrity_rate') | float * states('sensor.battery_charging_power') | float / 1000 }}"
+      availability: "{{ states('sensor.synergy_electrity_rate') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.battery_charging_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Cost of Car charging
+    - default_entity_id: sensor.car_charging_cost_now
+      unique_id: car_charging_cost_now
+      name: 'Car Charging Cost Now'
+      unit_of_measurement: "AUD"
+      state: "{{ 0.08 | float * states('sensor.sigenergy_evdc_charging_power') | float / 1000 }}"
+      availability: "{{ states('sensor.synergy_electrity_rate') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.sigenergy_evdc_charging_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Solar Usage Savings in AUD
+    - default_entity_id: sensor.solar_own_usage_saving_now_sig
+      unique_id: solar_own_usage_saving_now_sig
+      name: 'Solar Own Usage Saving Now'
+      unit_of_measurement: "AUD"
+      state: "{{ states('sensor.synergy_electrity_rate') | float * states('sensor.solar_own_usage_power') | float / 1000 }}"
+      availability: "{{ states('sensor.synergy_electrity_rate') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.solar_own_usage_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # Battery Usage Savings in AUD
+    - default_entity_id: sensor.battery_own_usage_saving_now
+      unique_id: battery_own_usage_saving_now
+      name: 'Solar & Battery Own Usage Saving Now'
+      unit_of_measurement: "AUD"
+      state: "{{ states('sensor.synergy_electrity_rate') | float * states('sensor.solar_battery_own_usage_power') | float / 1000 }}"
+      availability: "{{ states('sensor.synergy_electrity_rate') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.solar_battery_own_usage_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+
+    # Solar Export earnings in AUD
+    - default_entity_id: sensor.solar_export_earnings_now
+      unique_id: solar_export_earnings_now
+      name: 'Solar Export Earnings Now'
+      unit_of_measurement: "AUD"
+      state: "{{ 0.00 | float * states('sensor.solar_feed') | float / 1000 }}"
+      availability: "{{ states('sensor.solar_feed') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # MLX90640 Thermal WC Sensor
+    - default_entity_id: sensor.master_wc_mlx90640_temp_diff
+      unique_id: master_wc_mlx90640_temp_diff
+      name: 'Master WC MLX90640 Temp Difference'
+      unit_of_measurement: "°C"
+      state: "{{ states('sensor.master_wc_mlx90640_max_temp') | float - states('sensor.master_wc_mlx90640_min_temp') | float }}"
+      availability: "{{ states('sensor.master_wc_mlx90640_max_temp') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.master_wc_mlx90640_min_temp') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # MLX90640 Thermal Bath Sensor
+    - default_entity_id: sensor.master_bath_mlx90640_temp_diff
+      unique_id: master_bath_mlx90640_temp_diff
+      name: 'Master Bath MLX90640 Temp Difference'
+      unit_of_measurement: "°C"
+      state: "{{ states('sensor.master_bath_mlx90640_max_temp') | float - states('sensor.master_bath_mlx90640_min_temp') | float }}"
+      availability: "{{ states('sensor.master_bath_mlx90640_max_temp') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.master_bath_mlx90640_min_temp') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"
+
+    # EVDC Charge usage (BYD)
+    - default_entity_id: sensor.sigenergy_evdc_charging_power
+      unique_id: sigenergy_evdc_charging_power
+      name: "EVDC Charge Power"
+      unit_of_measurement: "W"
+      device_class: power
+      state: >
+        {% set charge_state = states('binary_sensor.atto_3_charging') %}
+        {% set total_pv_generation = states('sensor.sigen_inverter_pv_power') | float * 1000 %}
+        {% set total_active_usage = states('sensor.sigen_inverter_active_power') | float * 1000%}
+        {% set total_active_battery_usage = states('sensor.battery_charging_power') | float %}
+        {% if (charge_state == 'on' and (total_pv_generation > total_active_usage)) and (states('sensor.atto_3_battery_power') | float | abs > 200) %}  
+          {{ (total_pv_generation - (total_active_usage + total_active_battery_usage)) | float }}
+        {% elif (charge_state == 'off') %}
+          {{ 0 }}
+        {% else %} 
+          {{ states('sensor.atto_3_battery_power') | float }}
+        {% endif %}
+      availability: "{{ states('sensor.atto_3_battery_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('binary_sensor.atto_3_charging') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.sigen_inverter_pv_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.sigen_inverter_active_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none']}}"
+
+    # Heat Pump Cost in AUD
+    - default_entity_id: sensor.istore_heat_pump_cost_now
+      unique_id: istore_heat_pump_cost_now
+      name: 'Heat Pump Cost Now'
+      unit_of_measurement: "AUD"
+      state: "{{ 0.0820 | float * (states('sensor.istore_heat_pump_active_power') | float / 1000) }}"
+      availability: "{{ states('sensor.istore_heat_pump_active_power') not in ['Unavailable', 'unavailable', 'unknown', 'Unknown', 'none'] }}"

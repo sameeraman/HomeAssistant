@@ -1,0 +1,166 @@
+# Migrated from legacy `platform: template` (covers.yaml), removed in HA 2026.6.
+# default_entity_id keeps the original entity IDs.
+# Blinds press MQTT buttons (mqtt.yaml) so non-admin users can control them.
+- cover:
+    - default_entity_id: cover.dining_blind_1
+      unique_id: dining_blind_1
+      device_class: blind
+      name: "Dining Blind 1"
+      optimistic: false
+      state: "{{ is_state('input_boolean.dining_blind_1', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.dining_blind_1_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.dining_blind_1
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.dining_blind_1_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.dining_blind_1
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.dining_blind_1_stop_up
+              - button.dining_blind_1_stop_down
+    - default_entity_id: cover.dining_blind_2
+      unique_id: dining_blind_2
+      device_class: blind
+      name: "Dining Blind 2"
+      state: "{{ is_state('input_boolean.dining_blind_2', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.dining_blind_2_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.dining_blind_2
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.dining_blind_2_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.dining_blind_2
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.dining_blind_2_stop_up
+              - button.dining_blind_2_stop_down
+    - default_entity_id: cover.tv_blind_left
+      unique_id: tv_blind_left
+      device_class: blind
+      name: "TV Blind Left"
+      state: "{{ is_state('input_boolean.tv_blind_left', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.tv_blind_left_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.tv_blind_left
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.tv_blind_left_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.tv_blind_left
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.tv_blind_left_stop_up
+              - button.tv_blind_left_stop_down
+    - default_entity_id: cover.tv_blind_right
+      unique_id: tv_blind_right
+      device_class: blind
+      name: "TV Blind Right"
+      state: "{{ is_state('input_boolean.tv_blind_right', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.tv_blind_right_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.tv_blind_right
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.tv_blind_right_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.tv_blind_right
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.tv_blind_right_stop_up
+              - button.tv_blind_right_stop_down
+    - default_entity_id: cover.living_blind_1
+      unique_id: living_blind_1
+      device_class: blind
+      name: "Living Blind 1"
+      state: "{{ is_state('input_boolean.living_blind_1', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.living_blind_1_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.living_blind_1
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.living_blind_1_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.living_blind_1
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.living_blind_1_stop_up
+              - button.living_blind_1_stop_down
+    - default_entity_id: cover.living_blind_2
+      unique_id: living_blind_2
+      device_class: blind
+      name: "Living Blind 2"
+      state: "{{ is_state('input_boolean.living_blind_2', 'on')  }}"
+      open_cover:
+        - action: button.press
+          target:
+            entity_id: button.living_blind_2_open
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.living_blind_2
+      close_cover:
+        - action: button.press
+          target:
+            entity_id: button.living_blind_2_close
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.living_blind_2
+      stop_cover:
+        - action: button.press
+          target:
+            entity_id:
+              - button.living_blind_2_stop_up
+              - button.living_blind_2_stop_down
+    - default_entity_id: cover.garage_door
+      unique_id: garage_door
+      device_class: garage
+      name: "Garage Door"
+      state: "{{ is_state('binary_sensor.garage_door_sensor', 'on')  }}"
+      open_cover:
+        action: switch.turn_on
+        data:
+          entity_id: switch.garage_door_zb_1_trigger
+      close_cover:
+        action: switch.turn_off
+        data:
+          entity_id: switch.garage_door_zb_1_trigger
+      stop_cover:
+        action: switch.turn_on
+        data:
+          entity_id: switch.garage_door_zb_1_trigger
+      icon: >-
+        {% if is_state('binary_sensor.garage_door_sensor', 'on') %}
+          mdi:garage-open
+        {% else %}
+          mdi:garage
+        {% endif %} 

@@ -1,0 +1,37 @@
+# Migrated from legacy `platform: template` (lights.yaml), removed in HA 2026.6.
+# default_entity_id keeps the original entity IDs.
+- light:
+    - default_entity_id: light.theater_volume
+      unique_id: theater_volume
+      name: "TV Volume"
+      state: >-
+        {% if is_state('media_player.denon_avc_x3700h', 'on') %}
+          {% if state_attr('media_player.denon_avc_x3700h', 'is_volume_muted') %}
+            off
+          {% else %}
+            on
+          {% endif %}
+        {% else %}
+          off
+        {% endif %}
+      turn_on:
+        action: media_player.volume_mute
+        data:
+          entity_id: media_player.denon_avc_x3700h
+          is_volume_muted: false
+      turn_off:
+        action: media_player.volume_mute
+        data:
+          entity_id: media_player.denon_avc_x3700h
+          is_volume_muted: true
+      set_level:
+        action: media_player.volume_set
+        data_template:
+          entity_id: media_player.denon_avc_x3700h
+          volume_level: "{{ (brightness / 255 * 100)|int / 100 }}"
+      level: >-
+        {% if is_state('media_player.denon_avc_x3700h', 'on') %}
+          {{ (state_attr('media_player.denon_avc_x3700h', 'volume_level')|float * 255)|int }}
+        {% else %}
+          0
+        {% endif %}

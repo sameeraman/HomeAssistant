@@ -144,14 +144,11 @@ zeroconf:
 shell_command:
   myair_setcmd: !secret myair_set_cmd
 
-# Templates 
-template: !include template.yaml
+# Templates (one file per entity domain)
+template: !include_dir_merge_list templates/
 
 # Sensors
 sensor: !include sensor.yaml
-
-# Binary Sensors
-binary_sensor: !include binary_sensor.yaml
 
 # mqtt devices
 mqtt: !include mqtt.yaml

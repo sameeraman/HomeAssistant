@@ -1,0 +1,129 @@
+# Migrated from legacy `platform: template` (switches.yaml), removed in HA 2026.6.
+# default_entity_id keeps the original entity IDs.
+- switch:
+    # Template Switch for the House Alarm
+    - default_entity_id: switch.housealarm
+      unique_id: housealarm
+      state: '{{ states("input_boolean.house_alarm") }}'
+      name: 'House Alarm'
+      turn_on:
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.house_alarm
+      turn_off:
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.house_alarm
+    - default_entity_id: switch.nightmood
+      unique_id: nightmood
+      state: '{{ states("input_boolean.night_mood") }}'
+      name: 'Night Mood'
+      turn_on:
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.night_mood
+      turn_off:
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.night_mood
+    - default_entity_id: switch.guest_mood
+      unique_id: guest_mood
+      state: '{{ states("input_boolean.guest_mood") }}'
+      name: 'Guest Mood'
+      turn_on:
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.guest_mood
+      turn_off:
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.guest_mood
+    - default_entity_id: switch.vacation_mood
+      unique_id: vacation_mood
+      state: '{{ states("input_boolean.vacation_mood") }}'
+      name: 'Vacation Mood'
+      turn_on:
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.vacation_mood
+      turn_off:
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.vacation_mood
+    - default_entity_id: switch.party_mood
+      unique_id: party_mood
+      state: '{{ states("input_boolean.party_mood") }}'
+      name: 'Vacation Mood'
+      turn_on:
+        - action: input_boolean.turn_on
+          entity_id: input_boolean.party_mood
+      turn_off:
+        - action: input_boolean.turn_off
+          entity_id: input_boolean.party_mood
+    - default_entity_id: switch.living_music
+      unique_id: living_music
+      state: "{{ is_state('media_player.living', 'playing') }}"
+      name: 'Living Music'
+      turn_on:
+        - action: media_player.media_play
+          entity_id: media_player.living
+      turn_off:
+        - action: media_player.media_pause
+          entity_id: media_player.living
+    - default_entity_id: switch.alfresco_music
+      unique_id: alfresco_music
+      state: "{{ is_state('media_player.alfresco', 'playing') }}"
+      name: 'Alfresco Music'
+      turn_on:
+        - action: media_player.media_play
+          entity_id: media_player.alfresco
+      turn_off:
+        - action: media_player.media_pause
+          entity_id: media_player.alfresco
+    - default_entity_id: switch.tv
+      unique_id: tv
+      state: "{{ is_state('binary_sensor.living_tv', 'on') }}"
+      name: 'TV'
+      turn_on:
+        - action: remote.turn_on
+          data:
+            entity_id: remote.Living
+            activity: "Watch TV"
+      turn_off:
+        - action: remote.turn_on
+          entity_id: remote.Living
+          data:
+            entity_id: remote.Living
+            activity: "PowerOff"
+    - default_entity_id: switch.floorplan
+      unique_id: floorplan
+      state: "{{ is_state('script.launch_ha_floorplan', 'on') }}"
+      name: 'Floor Plan'
+      turn_on:
+        - action: script.turn_on
+          entity_id: script.launch_ha_floorplan
+      turn_off:
+      # nothing
+    - default_entity_id: switch.air_conditioner
+      unique_id: air_conditioner
+      name: air_conditioner
+      #value_template: '{{ states.sensor.myair.attributes.aircons.ac1.info["state"] }}'
+      state: "{{ (states('climate.ac')) | string != 'off' }}"
+      turn_on:
+        # - action: climate.turn_on
+        #   entity_id: climate.ac
+        - action: shell_command.myair_setcmd
+          data_template:
+            json: '%7B%22ac1%22:%7B%22info%22:%7B%22state%22:%22on%22%7D%7D%7D'
+        # - action: homeassistant.update_entity
+        #   data:
+        #      entity_id: sensor.myair
+        # - delay: 00:00:03
+        # - action: homeassistant.update_entity
+        #   data:
+        #      entity_id: sensor.myair
+      turn_off:
+        # - action: climate.turn_off
+        #   entity_id: climate.ac
+        - action: shell_command.myair_setcmd
+          data_template:
+            json: '%7B%22ac1%22:%7B%22info%22:%7B%22state%22:%22off%22%7D%7D%7D'
+        # - action: homeassistant.update_entity
+        #   data:
+        #      entity_id: sensor.myair
+        # - delay: 00:00:03
+        # - action: homeassistant.update_entity
+        #   data:
+        #      entity_id: sensor.myair

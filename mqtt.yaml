@@ -697,3 +697,151 @@
       payload_on: "ON"
       payload_off: "OFF"
       retain: false
+
+
+  # Blind relay commands, pressed by the template covers in templates/cover.yaml.
+  # Buttons are used instead of mqtt.publish, which needs an admin user since HA 2026.10.
+  button:
+    - name: "Dining Blind 1 Open"
+      unique_id: dining_blind_1_open
+      command_topic: "home/living/blinds/diningblind1/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 1 Close"
+      unique_id: dining_blind_1_close
+      command_topic: "home/living/blinds/diningblind1/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 1 Stop Up"
+      unique_id: dining_blind_1_stop_up
+      command_topic: "home/living/blinds/diningblind1/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 1 Stop Down"
+      unique_id: dining_blind_1_stop_down
+      command_topic: "home/living/blinds/diningblind1/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 2 Open"
+      unique_id: dining_blind_2_open
+      command_topic: "home/living/blinds/diningblind2/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 2 Close"
+      unique_id: dining_blind_2_close
+      command_topic: "home/living/blinds/diningblind2/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 2 Stop Up"
+      unique_id: dining_blind_2_stop_up
+      command_topic: "home/living/blinds/diningblind2/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Dining Blind 2 Stop Down"
+      unique_id: dining_blind_2_stop_down
+      command_topic: "home/living/blinds/diningblind2/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "TV Blind Left Open"
+      unique_id: tv_blind_left_open
+      command_topic: "home/living/blinds/tvblindleft/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "TV Blind Left Close"
+      unique_id: tv_blind_left_close
+      command_topic: "home/living/blinds/tvblindleft/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "TV Blind Left Stop Up"
+      unique_id: tv_blind_left_stop_up
+      command_topic: "home/living/blinds/tvblindleft/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "TV Blind Left Stop Down"
+      unique_id: tv_blind_left_stop_down
+      command_topic: "home/living/blinds/tvblindleft/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "TV Blind Right Open"
+      unique_id: tv_blind_right_open
+      command_topic: "home/living/blinds/tvblindright/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "TV Blind Right Close"
+      unique_id: tv_blind_right_close
+      command_topic: "home/living/blinds/tvblindright/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "TV Blind Right Stop Up"
+      unique_id: tv_blind_right_stop_up
+      command_topic: "home/living/blinds/tvblindright/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "TV Blind Right Stop Down"
+      unique_id: tv_blind_right_stop_down
+      command_topic: "home/living/blinds/tvblindright/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Living Blind 1 Open"
+      unique_id: living_blind_1_open
+      command_topic: "home/living/blinds/livingblind1/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Living Blind 1 Close"
+      unique_id: living_blind_1_close
+      command_topic: "home/living/blinds/livingblind1/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Living Blind 1 Stop Up"
+      unique_id: living_blind_1_stop_up
+      command_topic: "home/living/blinds/livingblind1/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Living Blind 1 Stop Down"
+      unique_id: living_blind_1_stop_down
+      command_topic: "home/living/blinds/livingblind1/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Living Blind 2 Open"
+      unique_id: living_blind_2_open
+      command_topic: "home/living/blinds/livingblind2/cmnd/power1"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Living Blind 2 Close"
+      unique_id: living_blind_2_close
+      command_topic: "home/living/blinds/livingblind2/cmnd/power2"
+      payload_press: "ON"
+      icon: mdi:blinds
+
+    - name: "Living Blind 2 Stop Up"
+      unique_id: living_blind_2_stop_up
+      command_topic: "home/living/blinds/livingblind2/cmnd/power1"
+      payload_press: "OFF"
+      icon: mdi:blinds
+
+    - name: "Living Blind 2 Stop Down"
+      unique_id: living_blind_2_stop_down
+      command_topic: "home/living/blinds/livingblind2/cmnd/power2"
+      payload_press: "OFF"
+      icon: mdi:blinds

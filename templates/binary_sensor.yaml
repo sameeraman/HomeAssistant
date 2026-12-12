@@ -1,0 +1,166 @@
+# Migrated from legacy `platform: template` (binary_sensor.yaml), removed in HA 2026.6.
+# default_entity_id keeps the original entity IDs.
+- binary_sensor:
+    - default_entity_id: binary_sensor.office_motion
+      unique_id: office_motion
+      name: office_motion
+      device_class: motion
+      state: "{{ is_state('group.office_motion', 'on') }}"
+    - default_entity_id: binary_sensor.master_motion
+      unique_id: master_motion
+      name: master_motion
+      device_class: motion
+      state: "{{ is_state('group.master_motion', 'on') }}"
+    - default_entity_id: binary_sensor.m_bath_motion
+      unique_id: m_bath_motion
+      name: m_bath_motion
+      device_class: motion
+      state: "{{ is_state('group.m_bath_motion', 'on') }}"
+    - default_entity_id: binary_sensor.living_motion
+      unique_id: living_motion
+      name: living_motion
+      device_class: motion
+      state: "{{ is_state('group.living_motion', 'on') }}"
+    - default_entity_id: binary_sensor.kitchen_motion
+      unique_id: kitchen_motion
+      name: kitchen_motion
+      device_class: motion
+      state: "{{ is_state('group.kitchen_motion', 'on') }}"
+    - default_entity_id: binary_sensor.living_kitchen_motion
+      unique_id: living_kitchen_motion
+      name: living_kitchen_motion
+      device_class: motion
+      state: "{{ is_state('group.living_kitchen_motion', 'on') }}"
+    - default_entity_id: binary_sensor.garage_motion
+      unique_id: garage_motion
+      name: garage_motion
+      device_class: motion
+      state: "{{ is_state('group.garage_motion', 'on') }}" 
+    - default_entity_id: binary_sensor.office_vent
+      unique_id: office_vent
+      name: office_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.office', 'open') }}" 
+    - default_entity_id: binary_sensor.living_vent
+      unique_id: living_vent
+      name: living_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.living', 'open') }}"
+    - default_entity_id: binary_sensor.master_vent
+      unique_id: master_vent
+      name: master_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.master_bed', 'open') }}"
+    - default_entity_id: binary_sensor.bed2_vent
+      unique_id: bed2_vent
+      name: bed2_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.bed_2', 'open') }}"
+    - default_entity_id: binary_sensor.bed3_vent
+      unique_id: bed3_vent
+      name: bed3_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.bed_3', 'open') }}"
+    - default_entity_id: binary_sensor.bed4_vent
+      unique_id: bed4_vent
+      name: bed4_vent
+      device_class: window
+      state: "{{ ((states('climate.ac')) | string != 'off') and is_state('cover.bed_4', 'open') }}" 
+    - default_entity_id: binary_sensor.mad_bed_sensor
+      unique_id: mad_bed_sensor
+      name: mad_bed_sensor
+      state: "{{ states('sensor.mad_bed_sensor_value') | float > -180000 }}" 
+    - default_entity_id: binary_sensor.sam_bed_sensor
+      unique_id: sam_bed_sensor
+      name: sam_bed_sensor
+      state: "{{ states('sensor.sam_bed_sensor_value') | float > 230000 }}" 
+    - default_entity_id: binary_sensor.bed_sensor
+      unique_id: bed_sensor
+      name: bed_sensor
+      state: "{{ is_state('binary_sensor.sam_bed_sensor', 'on') or is_state('binary_sensor.mad_bed_sensor', 'on') }}" 
+    - default_entity_id: binary_sensor.living_music_sensor
+      unique_id: living_music_sensor
+      name: living_music_sensor
+      device_class: sound
+      state: "{{ is_state('media_player.living', 'playing') }}" 
+    - default_entity_id: binary_sensor.alfresco_music_sensor
+      unique_id: alfresco_music_sensor
+      name: alfresco_music_sensor
+      device_class: sound
+      state: "{{ is_state('media_player.alfresco', 'playing') }}"
+    - default_entity_id: binary_sensor.sam_wr_motion
+      unique_id: sam_wr_motion
+      name: sam_wr_motion
+      device_class: motion
+      state: "{{ states('sensor.sam_wr_burglar') | float > 0 }}" 
+    - default_entity_id: binary_sensor.living_tv
+      unique_id: living_tv
+      name: living_tv
+      device_class: motion
+      state: "{{ is_state('media_player.samsungtv_ade6ef96_9365_40cb_b442_7cfbb076d128','on')  }}" 
+    - default_entity_id: binary_sensor.alfresco_iotedge_vision
+      unique_id: alfresco_iotedge_vision
+      name: alfresco_iotedge_vision
+      device_class: motion
+      state: "{{ is_state('sensor.alfresco_azure_image_processing','on')  }}" 
+    - default_entity_id: binary_sensor.lullabies_music_sensor
+      unique_id: lullabies_music_sensor
+      name: lullabies_music_sensor
+      device_class: sound
+      state: "{{ is_state('media_player.living', 'playing') and 'Lullabies' in state_attr('media_player.living', 'media_content_id') }}" 
+    - default_entity_id: binary_sensor.montessori_music_sensor
+      unique_id: montessori_music_sensor
+      name: montessori_music_sensor
+      device_class: sound
+      state: "{{ is_state('media_player.living', 'playing') and 'Montessori' in state_attr('media_player.living', 'media_content_id') }}" 
+    - default_entity_id: binary_sensor.master_wc_mlx90640_thermal_sensor
+      unique_id: master_wc_mlx90640_thermal_sensor
+      name: master_wc_mlx90640_thermal_sensor
+      device_class: occupancy
+      state: "{{ states('sensor.master_wc_mlx90640_temp_diff') | float > 6.0 }}" 
+    - default_entity_id: binary_sensor.master_bath_mlx90640_thermal_sensor
+      unique_id: master_bath_mlx90640_thermal_sensor
+      name: master_bath_mlx90640_thermal_sensor
+      device_class: occupancy
+      state: "{{ states('sensor.master_bath_mlx90640_temp_diff') | float > 6.0 }}" 
+    - default_entity_id: binary_sensor.office_cabinet_strips
+      unique_id: office_cabinet_strips
+      name: office_cabinet_strips
+      state: "{{ is_state('group.office_cabinet_strips', 'on') }}" 
+    - default_entity_id: binary_sensor.dryer_running_state
+      unique_id: dryer_running_state
+      name: dryer_running_state
+      state: "{{ is_state('sensor.fisher_paykel_dryer_d828c9f3fc0c_laundry_machine_state', 'Run') }}" 
+    - default_entity_id: binary_sensor.washer_running_state
+      unique_id: washer_running_state
+      name: washer_running_state
+      state: "{{ is_state('sensor.fisher_paykel_washer_fcb97e3fb7af_laundry_machine_state', 'Run') }}" 
+    - default_entity_id: binary_sensor.grid_high_import
+      unique_id: grid_high_import
+      name: grid_high_import
+      device_class: power
+      state: "{{ states('sensor.sigen_plant_grid_import_power') | float(0) > 1 and (now().hour >= 15 or now().hour < 9) and is_state('input_boolean.power_notifications', 'on') }}"
+
+
+    # Frigate
+    - default_entity_id: binary_sensor.frigate_office_desk_camera
+      unique_id: frigate_office_desk_camera
+      name: frigate_office_desk_camera
+      device_class: motion
+      state: "{{ is_state('input_boolean.imageprocessing_sensor', 'on') and states('sensor.frigate_office_desk_camera_value') not in ['unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.frigate_office_desk_camera_value') | float > 0}}" 
+    - default_entity_id: binary_sensor.frigate_living_camera
+      unique_id: frigate_living_camera
+      name: frigate_living_camera
+      device_class: motion
+      state: "{{ is_state('input_boolean.imageprocessing_sensor', 'on') and states('sensor.frigate_living_camera_value') not in ['unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.frigate_living_camera_value') | float > 0}}" 
+    - default_entity_id: binary_sensor.frigate_alfresco_camera
+      unique_id: frigate_alfresco_camera
+      name: frigate_alfresco_camera
+      device_class: motion
+      state: "{{ is_state('input_boolean.imageprocessing_sensor', 'on') and states('sensor.frigate_alfresco_camera_value') not in ['unavailable', 'unknown', 'Unknown', 'none'] and states('sensor.frigate_alfresco_camera_value') | float > 0}}" 
+
+    - default_entity_id: binary_sensor.istore_running_state
+      unique_id: istore_running_state
+      name: istore_running_state
+      device_class: running
+      state: "{{ is_state('sensor.istore_running_state', 'On') }}"
