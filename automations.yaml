@@ -1838,6 +1838,19 @@
     action: media_player.media_play_pause
     entity_id: media_player.living
 
+# Turn on the Samsung TV with Wake-on-LAN. The samsungtv integration no longer
+# sends Wake-on-LAN itself, so without this the TV can't be turned on from HA.
+- id: turnonlivingtvwakeonlan
+  alias: Turn on the Living TV with Wake-on-LAN
+  mode: single
+  triggers:
+    - trigger: samsungtv.turn_on
+      entity_id: media_player.samsungtv_ade6ef96_9365_40cb_b442_7cfbb076d128
+  actions:
+    - action: wake_on_lan.send_magic_packet
+      data:
+        mac: !secret samsungtvmac
+
 
 # Play Sienna Youtube when Xiaomi Living push button is single pressed
 - id: siennayoutubelivingpushbuttonsingle

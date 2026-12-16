@@ -430,7 +430,7 @@ samsungtv:
     turn_on_action:
           - service: wake_on_lan.send_magic_packet
             data:
-              mac: e0:9d:13:3d:70:af
+              mac: !secret samsungtvmac
 
 
 # Xiaomi
