@@ -60,11 +60,53 @@ garage_smoke:
     - ha_persistent
     - sonos_speak
 
+office_smoke:
+  name: "🔥 🚨 Office Room Smoke alert"
+  message: "Smoke has been detected in the Office room. The smoke density is {{ states('sensor.office_smoke_zb_1_smoke_density') }}. The time is {{ now().strftime('%Y-%m-%d %H:%M') }}" 
+  done_message: "Office smoke cleared. The time is {{ now().strftime('%Y-%m-%d %H:%M') }} "
+  entity_id: binary_sensor.office_smoke_zb_1_smoke
+  state: "on"   # Optional, 'on' is the default value
+  repeat:
+    - 1  # Every day 
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 5  # Every 5 minutes for 25 minutes (5 notifications)
+    - 5
+    - 5
+    - 5
+    - 5
+    - 60  # Every hour for 10 hours
+    - 60
+    - 60
+    - 60
+    - 60
+    - 60
+    - 60
+    - 60
+    - 60
+    - 60
+  can_acknowledge: true  # Optional, default is true
+  skip_first: false  # Optional, false is the default
+  data:
+    tag: office-smoke
+    notification_id: office_smoke
+  notifiers:
+    - phoneapps
+    - ha_persistent
+    - sonos_speak
+
 garage_smoke_battery_low:
   name: "Garage Smoke Detector Battery Low"
   message: "Garage Smoke Detector Battery is Low. The smoke alarm battery state is {{ states('sensor.0x00158d00028e48f6_battery') }}. Please change the batteries."
   done_message: "Garage smoke detector battery state is normal."
-  entity_id: binary_sensor.0x00158d00028e48f6_smoke
+  entity_id: binary_sensor.garage_smoke_battery_low
   state: "on"   # Optional, 'on' is the default value
   repeat:
     - 1440  # Repeat every day
@@ -73,6 +115,24 @@ garage_smoke_battery_low:
   data:
     tag: garage-smoke-battery-low
     notification_id: garage_smoke_battery_low
+  notifiers:
+    - phoneapps
+    - ha_persistent
+    - sonos_speak
+
+office_smoke_battery_low:
+  name: "Office Room Smoke Detector Battery Low"
+  message: "Office Room Smoke Detector Battery is Low. The smoke alarm battery state is {{ states('sensor.office_smoke_zb_1_battery') }}. Please change the batteries."
+  done_message: "Office room smoke detector battery state is normal."
+  entity_id: binary_sensor.office_smoke_battery_low
+  state: "on"   # Optional, 'on' is the default value
+  repeat:
+    - 1440  # Repeat every day
+  can_acknowledge: true  # Optional, default is true
+  skip_first: false  # Optional, false is the default
+  data:
+    tag: office-smoke-battery-low
+    notification_id: office_smoke_battery_low
   notifiers:
     - phoneapps
     - ha_persistent

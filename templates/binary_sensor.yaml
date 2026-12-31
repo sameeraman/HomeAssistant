@@ -141,6 +141,20 @@
       device_class: power
       state: "{{ states('sensor.sigen_plant_grid_import_power') | float(0) > 1 and (now().hour >= 15 or now().hour < 9) and is_state('input_boolean.power_notifications', 'on') }}"
 
+    - default_entity_id: binary_sensor.garage_smoke_battery_low
+      unique_id: garage_smoke_battery_low
+      name: garage_smoke_battery_low
+      device_class: battery
+      availability: "{{ is_number(states('sensor.0x00158d00028e48f6_battery')) }}"
+      state: "{{ states('sensor.0x00158d00028e48f6_battery') | float(0) < 30 }}"
+
+    - default_entity_id: binary_sensor.office_smoke_battery_low
+      unique_id: office_smoke_battery_low
+      name: office_smoke_battery_low
+      device_class: battery
+      availability: "{{ is_number(states('sensor.office_smoke_zb_1_battery')) }}"
+      state: "{{ states('sensor.office_smoke_zb_1_battery') | float(0) < 30 }}"
+
 
     # Frigate
     - default_entity_id: binary_sensor.frigate_office_desk_camera
