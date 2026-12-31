@@ -101,7 +101,7 @@
           # Alfresco Motion
           - type: state-icon
             icon: 'mdi:run-fast'
-            entity: binary_sensor.alfresco_esp_motion
+            entity: binary_sensor.alfresco_philips_motion_zb_1_occupancy
             style:
               top: 5%
               left: 15.5%
@@ -145,14 +145,14 @@
 
           # Alfresco Temperature
           - type: state-icon
-            entity: sensor.alfresco_espmulti_t
+            entity: sensor.alfresco_philips_motion_zb_1_temperature
             icon: 'mdi:thermometer'
             style: 
                 top: 18%
                 left: 10%
                 "--paper-item-icon-color": '#D8D6D9'
           - type: state-label
-            entity: sensor.alfresco_espmulti_t
+            entity: sensor.alfresco_philips_motion_zb_1_temperature
             icon: 'mdi:thermometer'
             style: 
                 top: 18%
