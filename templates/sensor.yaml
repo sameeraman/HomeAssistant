@@ -126,26 +126,6 @@
 
 
     # Battery Sensors
-    - default_entity_id: sensor.alfresco_motion_battery
-      unique_id: alfresco_motion_battery
-      name: Alfresco Motion Sensor Battery
-      state: >
-        {% if is_state('binary_sensor.motion_sensor_158d0002b5eecd', 'unknown') %}
-          110
-        {% else %}
-          {{ states.binary_sensor.motion_sensor_158d0002b5eecd.attributes["battery_level"] | float}}
-        {% endif %}
-      icon: >
-        {% set battery_level_xod1 = states.binary_sensor.motion_sensor_158d0002b5eecd.attributes.battery_level|default(0)|int %}
-        {% set battery_round_xod1 = (battery_level_xod1 / 10) |int * 10 %}
-        {% if battery_round_xod1 >= 100 or is_state('binary_sensor.motion_sensor_158d0002b5eecd', 'unknown') %}
-          mdi:battery
-        {% elif battery_round_xod1 > 0 %}
-          mdi:battery-{{ battery_round_xod1 }}
-        {% else %}
-          mdi:battery-charging-wireless-outline
-        {% endif %}
-      unit_of_measurement: '%'
     - default_entity_id: sensor.office_motion_2_battery
       unique_id: office_motion_2_battery
       name: Office Motion Sensor 2 Battery

@@ -420,7 +420,7 @@
       to: 'on'
     # Alfresco-M
     - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+      entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
       to: 'on'
     # Garage Entry door
     - trigger: state
@@ -1248,7 +1248,7 @@
   alias: Turn off Alfresco Music Play with Alfresco No Motion for 3 mins
   triggers: 
     - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+      entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
       to: 'off'
       for: 
         minutes: 3
@@ -1272,7 +1272,7 @@
         for:
           seconds: 40
       - condition: state
-        entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+        entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
         state: 'off'
   actions:
     action: media_player.media_pause
@@ -1283,7 +1283,7 @@
   alias: Turn on Alfresco light with 50% when there is motion in Alfresco
   triggers: 
     - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+      entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
       to: 'on'
   condition:
     condition: and
@@ -1306,7 +1306,7 @@
         entity_id: switch.nightmood
         state: 'off'
       - condition: numeric_state
-        entity_id: sensor.illumination_158d0002b5eecd
+        entity_id: sensor.alfresco_philips_motion_zb_1_illuminance
         below: 20
   actions:
     - action: light.turn_on
@@ -1319,7 +1319,7 @@
   alias: Turn off the Alfresco Light when there is no motion 
   triggers: 
     - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+      entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
       to: 'off'
       for:
         minutes: 3
@@ -1346,7 +1346,7 @@
         for:
           seconds: 40
       - condition: state
-        entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+        entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
         state: 'off'
   actions:
     - action: light.turn_off
@@ -2041,7 +2041,7 @@
           seconds: 125
       # Alfresco-M
       - trigger: state
-        entity_id: binary_sensor.motion_sensor_158d0002b5eecd
+        entity_id: binary_sensor.alfresco_philips_motion_zb_1_occupancy
         to: 'on'
         for:
           seconds: 125
